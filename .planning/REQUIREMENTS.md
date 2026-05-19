@@ -45,9 +45,9 @@ Requirements for initial release. Each maps to roadmap phases. Derived from HAND
 - [ ] **DETL-01**: User can add, edit, complete, and delete tasks on a project
 - [ ] **DETL-02**: User can reorder tasks via drag-and-drop that works with touch on a tablet
 - [ ] **DETL-03**: User can add and view free-text notes on a project
-- [ ] **DETL-04**: User can upload a photo to a project via browser signed-URL upload; the server records the attachment row after upload, rolling back the storage object if the row write fails
+- [ ] **DETL-04**: User can upload a photo to a project via browser signed-URL upload; the server records the attachment row after upload, rolling back the storage object(s) (original and thumbnail) if the row write fails
 - [ ] **DETL-05**: User can upload a document (PDF/receipt/warranty, `kind='document'`) to a project through the same attachment flow
-- [ ] **DETL-06**: User sees photo thumbnails in a gallery (Supabase Storage Transformations, render-time derived — no separate thumbnail file stored) and can tap to open a full-resolution lightbox and swipe between photos
+- [ ] **DETL-06**: User sees photo thumbnails in a gallery — thumbnails are generated client-side to ~1024px WebP at upload time and stored alongside the original as `{path}.thumb.webp` (no Supabase Pro / Storage Transformations; restores HANDOFF §5 design) — and can tap to open a full-resolution lightbox and swipe between photos
 - [ ] **DETL-07**: User can view an activity log of changes on the project
 
 ### Dashboard
@@ -86,7 +86,7 @@ Requirements for initial release. Each maps to roadmap phases. Derived from HAND
 
 - [ ] **OPS-01**: TypeScript types are generated from the schema via `supabase gen types typescript` and committed
 - [ ] **OPS-02**: App is deployed to Vercel with a custom domain; a separate Supabase production project exists, distinct from dev
-- [ ] **OPS-03**: README documents local setup, env vars, how to run migrations, how to create the first invite by hand, and the recorded deviations from HANDOFF (Storage Transformations thumbnails; finance write-through via trigger; magic link + Google both enabled)
+- [ ] **OPS-03**: README documents local setup, env vars, how to run migrations, how to create the first invite by hand, and the recorded deviations from HANDOFF (finance write-through via Postgres trigger instead of sequential JS; magic link + Google both enabled) and the Supabase Free-tier operating notes (2-project cap covering dev+prod, 1 GB storage / 500 MB DB limits, ~7-day inactivity pause)
 - [ ] **OPS-04**: One Playwright happy-path E2E passes: sign in → create home → create project → upload photo → assert it appears
 
 ## v2 Requirements

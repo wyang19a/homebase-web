@@ -63,6 +63,7 @@ A household can see the true current state of their home — every project with 
 - **Data**: All tables have `id uuid pk`, `created_at`, trigger-maintained `updated_at`; TS types generated via `supabase gen types typescript` and committed; timestamps `timestamptz`, rendered in user locale with `date-fns`
 - **Quality bar**: Lighthouse ≥90 Performance and Accessibility on dashboard and project-detail pages on a throttled mid-tier tablet profile; no horizontal scroll or layout break on iPad in either orientation
 - **Testing**: Vitest unit + one Playwright happy-path E2E only — do not over-invest in tests for v1
+- **Budget**: Stay on Supabase Free tier for v1 — 2-project cap covers separate dev + prod, 1 GB storage (photos are the bottleneck) and 500 MB DB are the hard limits; free projects pause after ~7 days idle (acceptable for invite-only low-traffic v1, documented in README)
 
 ## Key Decisions
 
@@ -71,7 +72,8 @@ A household can see the true current state of their home — every project with 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | Treat HANDOFF.md as the binding spec; GSD layers planning/execution on top | Doc is already a complete, opinionated PRD; re-deriving scope would add risk | — Pending |
-| Build finance tables + project→transaction write-through in v1 (no UI) | Lets v2 Sankey render pre-accumulated data instead of backfilling | — Pending |
+| Build finance tables + project→transaction write-through in v1 (no UI), via a Postgres trigger not sequential JS calls | Lets v2 Sankey render pre-accumulated data; trigger keeps the write atomic with the project update (research finding) | — Pending |
+| Photo thumbnails generated client-side to ~1024px WebP and stored as `{path}.thumb.webp` (NOT Supabase Storage Transformations) | Stays on Supabase Free tier (Transformations need Pro/$25mo); restores original HANDOFF §5 design; thumbnails are non-authoritative display assets so client generation is acceptable | — Pending |
 | Use both magic link and Google OAuth at first launch | HANDOFF §12 recommends both; lowest friction for invite-only users | — Pending |
 | Recharts on v1 dashboard donut | Introduces charting early so v2 Sankey isn't the first chart (d3-sankey on top later) | — Pending |
 
@@ -93,4 +95,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-05-19 after initialization*
+*Last updated: 2026-05-19 after initialization (+ Free-tier thumbnail decision)*
